@@ -1,7 +1,7 @@
 
 This week I started exploring the Protractor JS. Protractor is an end-to-end test framework for AngularJS applications. But we can use it for non-angular application too.
 
-I've created calculator page for which we write the e2e test in Protractor.
+I've created calculator page for which we write the e2e test in Protractor. You can find this sample code at [Github](https://github.com/gpawade/Protractorjs-sample)
 ```html 
 //index.html
 <html>
