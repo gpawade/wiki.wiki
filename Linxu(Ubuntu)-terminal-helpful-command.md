@@ -3,12 +3,14 @@
 
 ```bash
 
+# print working directory
+$ pwd			
 
-$ pwd			# print working directory
+# provide the help of command
+$ man command_name	
 
-$ man command_name	# provide the help of command
-
-$ which	command_name	# locate the command/ return the path name
+# locate the command/ return the path name
+$ which	command_name	
 
 # Listing
 $ ls
@@ -77,4 +79,3 @@ $ ps					# display all running proccess
 - vi
 - vim
 - subl 
-	
