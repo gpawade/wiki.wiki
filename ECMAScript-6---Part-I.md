@@ -4,7 +4,7 @@ In ES6 has some very good new feature. We'll go through some of them in this bog
 Please refer http://jsbin.com/ziyedu/embed?html,js,console for running sample.
 
 ### Constant
-In ES6 has support for constant. Variable which declar with `const` cannot be reassigned new content. It's also known as "immutable variable".
+In ES6 has support for constant. Variable which declare with `const` cannot be reassigned new content. It's also known as "immutable variable".
 
 ```javascript
 // Declaration
@@ -95,14 +95,14 @@ export default function(x, y){
 }
 
 // usage in a.js
-import a from "mymodule";  // No need to pass the culy brace here. Also we can give any name to variable.
+import a from "mymodule";  // No need to pass the curly brace here. Also we can give any name to variable.
 a(3, 4);
 ```
 
 Note - module can have both named & default export.
 
 #### Classes
-##### Defination
+##### Definition
 ```javascript
 //Legacy - 
 var Person = function(id, name){
