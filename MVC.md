@@ -2,7 +2,7 @@
 MVC is an architectural pattern which separates the representation and user interaction. By using MVC pattern, we can develop applications that are more flexible to changes without affecting the other components of our application.
 It's contain three section - 
 - *Model* - represent real world object & provide data to view.
-- *View* - responsible for look & feel.
+- *View* - responsible for look & feeel.
 - *Controller* - responsible for taking the end user request and loading the appropriate *Model* and *View*. 
 
 ### Feature
@@ -34,9 +34,9 @@ Controllers have specific methods for each user actions. Each request coming to 
 | ActionResultClass        | Hlper Method           | Return Type  |
 | ------------- |:-------------:| -----:|
 | ViewResult | View | Web page|
-| JsonResult | Json | Retuns a serialized JSON object	|
-| RedirectResult  | Redirect    | Performs an HTTP redirection to a specified URL	|
-| ContentResult | Content | Returns a user-defined content type	|
+| JsonResult | Json | Retuns a serialized JSON object |
+| RedirectResult  | Redirect    | Performs an HTTP redirection to a specified URL |
+| ContentResult | Content | Returns a user-defined content type |
 | JavaScriptResult | JavaScript | Returns a piece of JavaScript code that can be executed on the client |
 | FileContentResult  | FileContent | Returns a file to the client |
 
@@ -85,13 +85,13 @@ RouteConfig.RegisterRoutes(RouteTable.Routes);
 
 public static void RegisterRoutes(RouteCollection routes)
 {
-	routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
+  routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
-	routes.MapRoute(
-		"Default", // Route name
-		"{controller}/{action}/{id}", // URL with parameters
-		new { controller = "Home", action = "Index", id = UrlParameter.Optional } // Parameter defaults
-	);
+  routes.MapRoute(
+    "Default", // Route name
+    "{controller}/{action}/{id}", // URL with parameters
+    new { controller = "Home", action = "Index", id = UrlParameter.Optional } // Parameter defaults
+  );
 }
 ```
 #### Attribute based Routing
@@ -189,3 +189,4 @@ WebAPI is the technology by which you can expose data over HTTP following REST p
 
 #### WCF vs Web API
 WCF was brought into implement SOA, the intention was never to implement REST. WebAPI is built from scratch and the only goal is to create HTTP services using REST. Due to the one point focus for creating REST service, WebAPI is more preferred.
+
