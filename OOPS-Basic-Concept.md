@@ -50,3 +50,13 @@ Overriding means a derived class is implementing a method of its super class.
 
 ### Dependency 
 It represents a relationship between two or more objects where an object is dependent on another object(s) for its specification or implementation. This is represented by a dashed arrow.
+
+one class is dependent on another class. 
+
+### Generalization
+Generalization is the process of extracting shared characteristics from two or more classes, and combining them into a generalized superclass.
+
+ "is-a-kind-of" relationship. 
+ 
+### Specialization
+ In contrast to generalization, specialization means creating new subclasses from an existing class. 
