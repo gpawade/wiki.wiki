@@ -40,18 +40,48 @@ class BaseClass : IDisposable
 }
 ```
 
-### IQueryable Interface
-Provides functionality to evaluate queries against a specific data source wherein the type of the data is not specified.
-Use namespace System.Linq. The IQueryable interface is intended for implementation by query providers. The IQueryable interface inherits the IEnumerable interface so that if it represents a query, the results of that query can be enumerated. 
-Enumeration causes the expression tree associated with an IQueryable object to be executed.
 
 ### IEnumerable Interface
 Exposes an enumerator, which supports a simple iteration over a non-generic collection. _IEnumerable_ contains a single method, GetEnumerator, which returns an _IEnumerator_.
 _IEnumerator_ provides the ability to iterate through the collection by exposing a _Current_ property and _MoveNext_ and _Reset_ methods.
 [Click Here](https://msdn.microsoft.com/en-us/library/system.collections.ienumerable.aspx) for more details.
 
+### IQueryable Interface
+Provides functionality to evaluate queries against a specific data source wherein the type of the data is not specified.
+Use namespace System.Linq. The IQueryable interface is intended for implementation by query providers. The IQueryable interface inherits the IEnumerable interface so that if it represents a query, the results of that query can be enumerated. 
+Enumeration causes the expression tree associated with an IQueryable object to be executed.
+
+```
+public interface IQueryable : IEnumerable
+{
+  Type ElementType { get; }
+  Expression Expression { get; }
+  IQueryProvider Provider { get; }
+}
+```
+As you can see, IQueryable contains a property of type Expression, this is the base type from which most variants of `Expression<T>` are derived.
+
+      
+
 ### Yield Statement
 Sends the next element of a collection to a For Each...Next statement.
+
+## Data Type
+#### Hashtable & Dictionary
+- Hashtable and Dictionary are collection of data structures to hold data as key-value pairs.
+- Dictionary is generic type, hash table is not a generic type.
+- The Hashtable is a weakly typed data structure, so you can add keys and values of any Object Type to the Hashtable. 
+ 
+ ```
+ var dictionary = new Dictionary<int, string>();
+ dictionary.add(1, "one");
+ dictionary.add(1, "two");
+ 
+ var hashtable = new Hashtable()
+ hashtable.add(1, "one");
+ hashtable.add(2, 2);
+ ```
+
 
 ## LINQ
 LINQ (Language Integrated Query) is uniform query syntax in C#  used to save and retrieve data from different sources.
@@ -67,16 +97,53 @@ SQL is a Structured Query Language used to save and retrieve data from a databas
 
 LINQ introduces standard, easily-learned patterns for querying and updating data, and the technology can be extended to support potentially any kind of data store.
 
-## Lambda Expression
-A lambda expression is an anonymous function that you can use to create delegates or expression tree type
+Note -
+
+> LINQ To Object in Lambda statement return `IEnumerable<T>`
+> LINQ to SQL in lambda statement return `IQueryable<T>`
+
 
 ### Delegate
 A delegate is an object that holds the reference to a method. Delegate is reference to piece of code that does something, exactly like method. In one form it could be function without name or more technically an anonymous function.
 
+### Event
+Event is a higher level of encapsulation over delegates. When we declare an event, then the client/Subscriber can only listen to the Event.
+
+```
+// a.cs
+public class A
+{
+      public delegate void CallMe();
+
+      public event CallMe CallMeHandler;
+      
+      void RaiseEvent()
+      {
+            if(CallHandler)
+                CallHandler();      
+      }
+}
+
+// b.cs
+
+var obj = new A();
+
+obj.CallMeHandler += new obj.CallMe(fun1);
+
+void function fun1()
+{
+      
+}
+
+
+```
+
+
 ### Multicast Delegate
-A delegate that can have more than one element in its invocation list.
-A useful property of delegate objects is that multiple objects can be assigned to one delegate instance by using the + operator. The multicast delegate contains a list of the assigned delegates. When the multicast delegate is called, it invokes the delegates in the list, in order.
+- A delegate that can have more than one element in its invocation list.
+- A useful property of delegate objects is that multiple objects can be assigned to one delegate instance by using the + operator. The multicast delegate contains a list of the assigned delegates. When the multicast delegate is called, it invokes the delegates in the list, in order.
 The - operator can be used to remove a component delegate from a multicast delegate.
+- Multicast delegate is an extension of normal delegate. It helps you to point more than one method at a single moment of time.
 
 Usage -
 ```
@@ -102,30 +169,65 @@ del2 = fun2;
 del3 = del1 + del2;
 ```
 
+## Lambda Expression
+A lambda expression is an anonymous function that you can use to create delegates or expression tree type
+
 
 ### Func
 Func is one form of delegate. which could have any type & number of input argument and could return any type of output.
 ```
 Func<int, string> exp = (x)=>{
 		return (x *2).ToString();
-	};
+};
 ```
 ### Predicate
 If Func return the boolean value, that would have another name called Predicate.
 
 ### Action
 Delegate which not return any value.
+ 
 
 ### Expression Tree
-Expression trees represent code in a tree-like data structure, where each node is an expression.
-Expression trees are also used in the dynamic language runtime (DLR) to provide interoperability between dynamic languages and the .NET Framework and to enable compiler writers to emit expression trees instead of Microsoft intermediate language (MSIL).
+- Expression trees represent code in a tree-like data structure, where each node is an expression.
+- Expression trees are also used in the dynamic language runtime (DLR) to provide interoperability between dynamic languages and the .NET Framework and to enable compiler writers to emit expression trees instead of Microsoft intermediate language (MSIL).
+- Expression tree is a data structure that represent executable code.
 
+To make a lambda expression be treated as an expression tree, assign or cast it to the type `Expression<T>`, where T is the type of the delegate that defines the expression's signature.
+`Expression<TDelegate>` has four properties 
+- **Body**
+- **Parameter**
+- **Node Type**
+- **Type**
+
+
+```
+// lambda expression example
+Fun<int, int, int> lambda = (a, b) => a + b;
+
+// Expression Tree example
+Expression<Predicate<int>> exp1 = n =>  n < 10;
+
+Expression<Fun<int, int, int>> exp2 = ( a, b) => a + b;
+
+// Body :  a + b
+// Parameter : (a, b)
+// Type  : Fun<int, int, int>
+
+/// Compiling an Expression
+
+int result = exp2.Compile()(3,2); // Result => 5
+
+```
 
 ## Reflection
 Reflection is the ability to find out information about objects, the application details (assemblies), its metadata at run-time.
 
+
+
 ## Dynamic Language Runtime(DLR)
+
 The dynamic language runtime (DLR) is a new API in .NET Framework 4. The dynamic language runtime (DLR) is a runtime environment that adds a set of services for dynamic languages to the common language runtime (CLR). The DLR makes it easier to develop dynamic languages to run on the .NET Framework and to add dynamic features to statically typed languages.
+
 ### Dynamics
 The dynamic type enables the operations in which it occurs to bypass compile-time type checking. Instead, these operations are resolved at run time.
 In most cases, it functions like it has type **object**.
@@ -161,3 +263,7 @@ public class MyDynamicObject : DynamicObject
 dynamic obj  =new MyDynamicObject ();
 
 ```
+
+## Thread / Async await / TPL( Task Parallel Library)
+
+
