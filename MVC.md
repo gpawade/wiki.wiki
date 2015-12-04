@@ -73,7 +73,8 @@ GlobalFilters.Filters.Add(new BarFilter());
 New feature of MVC3. They are a "multiply registered" style service, with a static registration point at _**FilterProviders.Providers**_. This collection provides a facade method (**_GetFilters_**) which aggregates the filters from all of the providers into a single list. Order of the providers is not important.
 - Filter provider class creaeted using *IFilterProvider* interface.
 
-### Route
+## Route
+
 Routing helps you to define a URL structure and map the URL with the controller.
 ASP.NET MVC framework uses a routing engine, that maps URLs to controller classes. We can define routing rules for the engine, so that it can map incoming request URLs to appropriate controller.
 When a user types a URL in a browser window for an ASP.NET MVC application and presses “go” button, routing engine uses routing rules that are defined in Global.asax file in order to parse the URL and find out the path of corresponding controller.
@@ -112,11 +113,48 @@ In above example the route attribute says that the "GotoAbout" can be invoked us
 - Developers can see the URL structure right upfront rather than going to the “routeconfig.cs”.
 - This is much user friendly as compared to scrolling through the “routeconfig.cs”
 
+#### Route Contraint
+You use route constraints to restrict the browser requests that match a particular route. You can use a regular expression to specify a route constraint.
+```
+routes.MapRoute(
+    "Product",
+    "Product/{productId}",
+    new {controller="Product", action="Details"},
+    new {productId = @"\d+" }
+ );
+```
+The regular expression `\d+` matches one or more integers.  This constraint causes the Product route to match the following URLs:
+- /product/123
+- /product/4545
 
-### Areas
+
+#### Custom Route Contraint
+ A custom route constraint enables you to prevent a route from being matched unless some custom condition is matched.
+```
+public class LocalhostConstraint : IRouteConstraint
+{
+    public bool Match( HttpContextBase httpContext,  Route route, 
+                string parameterName, RouteValueDictionary values, RouteDirection routeDirection )
+    {
+        return httpContext.Request.IsLocal;
+    }
+}
+
+// in route declaration
+routes.MapRoute(
+                "Admin",
+                "Admin/{action}",
+                new {controller="Admin"},
+                new {isLocal=new LocalhostConstraint()}
+            );    
+
+```
+
+
+## Areas
 Areas help you to group functionalities in to independent modules thus making your project more organized.
 
-### View
+## View
 
 #### Why Razor
 Razor is clean, lightweight, and syntaxes are easy as compared to ASPX.
@@ -149,7 +187,9 @@ string str = TempData.Peek("My_Data").ToString();
 HTML helpers help you to render HTML controls in the view.
 
 #### Partial View
-Partial view is a reusable view (like a user control) which can be embedded inside other view.
+- Partial view is a reusable view (like a user control) which can be embedded inside other view.
+- The partial view therefore has access to the data of the parent view. 
+- 
 
 #### RenderPartial Vs RenderAction Vs Partial Vs Action
  *__RenderPartial__* 
@@ -183,6 +223,35 @@ Partial view is a reusable view (like a user control) which can be embedded insi
 ```
     @{Html.Action("Category","Home");} 
 ```
+
+## Caching
+Caching provides a way of storing frequently accessed data and reusing that data.
+
+- ### Output Cache Filter
+The OutputCache filter allow you to cache the data that is output of an action method.
+By default, this attribute filter cache the data till 60 seconds.
+```
+[OutputCache(Duration=20, VaryByParam="none"]
+public ActionResult Index()
+{
+    return View();   
+}
+``` 
+
+Output of the `Index()` action method will be cache for 20 second.
+ Properties -
+ - Duration
+ - VaryByParam
+ - VaryByHeader
+ - VaryByCustom
+ - NoStore - Enable/Disable where to use HTTP Cache-Control. This is used only to protect very sensitive data. 
+ - Location - Specify the location of the output to be cached.By default, content is cached in three locations: the web server, any proxy servers, and the user's browser. Value option -
+    - Any
+    - Client
+    - Downstream
+    - Server
+    - None
+    - ServerAndClient 
 
 ## Web API
 WebAPI is the technology by which you can expose data over HTTP following REST principles.
