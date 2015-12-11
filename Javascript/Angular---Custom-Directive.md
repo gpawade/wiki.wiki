@@ -133,3 +133,32 @@ controller : ['$scope',function(){
 	// code goes here	
 }]
 ```
+
+#### Scope
+
+Issolated scope is created in directive using _scope_ property. Type - 
+
+ - **@** - used to pass the string value to directive. This local scope property use when you want to one way binding between parent controller to directive. When parent controller value change then directive value will be change, but vice versa not allowed.
+
+```javascript
+    scope : {
+		name : "@",     // attribute name & scope name are equal
+		param : "@attrname" // attribute name & scope are not equal
+```
+```html
+    <my-directive name = "{{person.name}}"  attrname = "{{person.attrname}}" >
+```
+
+ - **=** - used to pass two way binding between parent scope with directive.
+
+```javascript
+    scope : {
+		person : "="
+```
+```html
+    <my-directive name = "person"  >
+```
+
+
+ - **&** -  Allows an external function to be passed into the directive and invoked
+
