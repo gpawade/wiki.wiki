@@ -39,7 +39,7 @@
 		}),
 
 		// for list/array - if isDone property change of list array
-		remaining : Ember.computed('list@each.isDone', function(){
+		remaining : Ember.computed('list.@each.isDone', function(){
              //proccess here
              return [];
 		}),
@@ -131,6 +131,26 @@ Add observer outside of class defination
 			return this.store.query("person", { name : 'john'});
 		}
 
+		// This hook is the first of the route entry validation hooks called 
+		// when an attempt is made to transition into a route or one of its children
+		beforeModel (transition){
+			// transition.abort() - use for abort current transition
+		}
+
+
+		// This hook is called after this route's model has resolved
+		afterModel (resolvedModel, transition){
+
+		}
+
+
+		// hook can be used to setup the controller for current route
+		//
+		setupController(controller, model){
+			this._super(controller, model);
+		}
+
+
 		// by default - route handler will render template with same name as the route.
 		// if need to change the template name, then use below hook
 		renderTemplate(){
@@ -143,7 +163,7 @@ Add observer outside of class defination
 Calling `transitionTo()` from a route or `transitionToRoute()` from a controller will stop any transition currently in progress and start a new one, functioning as a redirect. `transitionTo()` behaves exactly like the link-to helper.
 
 
-#### Service
+### Service
 An Ember.Service is a long-lived Ember object that can be made available in different parts of your application.
 
 _Creation_
@@ -158,6 +178,33 @@ _Accessing_
 		myService : Ember.inject.service("my-service")
 	}
 
+
+### INITIALIZERS
+Initializers provide an opportunity to configure your application as it boots.
+
+There are two types of initializers: application initializers and application instance initializers.
+
+**Application initializers** are run as your application boots, and provide the primary means to configure dependency injections in your application. **Application instance initializers** are run as an application instance is loaded. They provide a way to configure the initial state of your application, as well as to set up dependency injections that are local to the application instance (e.g. A/B testing confurations).
+
+_Ember Cli_ : `ember generate initializer name_to_initializer`
+
+	// path: app/initializers/name_to_initializer.js
+
+	export function initialize(application) {
+	  	//inject service in all route object.
+	  	application.inject('route', 'cart', 'service:shopping-cart');
+
+	    var logger = applicationInstance.lookup('logger:main');
+  		logger.log('Hello from the instance initializer!');
+
+	};
+
+	export default {
+	  name: 'shopping-cart',
+	  initialize: initialize,
+	  //before: 'websocketInit', //specify the order of execution befor or after another initializer
+	  //after: 'websocketInit',		
+	};
 
 ## Ember data
 
@@ -244,7 +291,7 @@ In Ember Data, serializers format the data sent to and received from the backend
 - __JSONSerializer__ : simple serializer for working with single json object or arrays of records.
 - __RESTSerializer__ : a more complex serializer.
 
-**Customizing serializers
+**Customizing serializers**
 	
 	// app/serializer/application.js
 	export default DS.JSONSerializer.extend({
@@ -307,3 +354,9 @@ Use below setting in `.ember-cli` config file, for pod structure as a default.
 	{
 		usePods : true
 	}
+
+
+### Misc
+Call controller in component
+
+	Ember.getOwner(this).lookup('controller:application').send("action", argument);
