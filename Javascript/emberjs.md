@@ -1,4 +1,7 @@
-# EmberJS@2.4
+# EmberJS@2.5
+
+
+## Basic Concept
 
 #### Object Classes
 	
@@ -35,23 +38,29 @@
 		list : [],
 
 		displayName : Ember.computed('name',function(){
-            return	this.get("name") + " some text";
+            		return	this.get("name") + " some text";
 		}),
 
 		// for list/array - if isDone property change of list array
-		remaining : Ember.computed('list.@each.isDone', function(){
-             //proccess here
-             return [];
+		remaining : Ember.computed('list@each.isDone', function(){
+             		//proccess here
+            		 return [];
 		}),
 
 		//Below property change only if item added or removed from list
 		totalItem : Ember.computed('list.[]', function(){
-             //proccess here
-             return [];
+		     //proccess here
+		     return [];
 		}),
 
 		// computed property macro sample
-		remaining : Ember.computed.filterBy('list', 'isDone', false)
+		remaining : Ember.computed.filterBy('list', 'isDone', false);
+
+		// one way binding
+		userName: Ember.computed.oneWay('user.fullName')
+
+		// alias
+		householdIncome: Ember.computed.alias('wife.householdIncome')
 
 	}
 
@@ -67,6 +76,7 @@ Observers reacts to changes in another property
 			//deal with change
 		})
 	}
+
 Observers in ember are currently synchronous. They will fire as soon as one of property changes. This synchronous behaviour  can also lead to observers being fired multiple times.
 
 To get around these problem, use `Ember.run.once()`
@@ -81,6 +91,7 @@ To get around these problem, use `Ember.run.once()`
 			//deal with change
 		}
 	}
+
 Observers never fire until after the initialization of an object is complete. Fire observers on initialization use `init` by using `Ember.on()`
 
 	//example
@@ -101,11 +112,22 @@ Add observer outside of class defination
 ## Route
 
 #### Route Defination
-
+ 	// router.js  - map : url to route
+	
 	Router.map(function() {
 	  this.route('posts', { path: '/' }, function() {
 	    this.route('new');
 	  });
+	});
+
+
+	// route handler
+	// file: routes/user.js
+	export default Ember.Route.extend({
+		model(){
+			// 
+			return [];
+		}
 	});
 
 #### Route template mapping
@@ -131,26 +153,6 @@ Add observer outside of class defination
 			return this.store.query("person", { name : 'john'});
 		}
 
-		// This hook is the first of the route entry validation hooks called 
-		// when an attempt is made to transition into a route or one of its children
-		beforeModel (transition){
-			// transition.abort() - use for abort current transition
-		}
-
-
-		// This hook is called after this route's model has resolved
-		afterModel (resolvedModel, transition){
-
-		}
-
-
-		// hook can be used to setup the controller for current route
-		//
-		setupController(controller, model){
-			this._super(controller, model);
-		}
-
-
 		// by default - route handler will render template with same name as the route.
 		// if need to change the template name, then use below hook
 		renderTemplate(){
@@ -163,7 +165,26 @@ Add observer outside of class defination
 Calling `transitionTo()` from a route or `transitionToRoute()` from a controller will stop any transition currently in progress and start a new one, functioning as a redirect. `transitionTo()` behaves exactly like the link-to helper.
 
 
-### Service
+#### Component
+
+	import Ember from 'ember';
+
+	export default Ember.Component.extend({
+	  	
+		didInsertElement() {
+			//
+		}		
+
+
+	});
+
+
+#### Template / Hanldebars
+
+
+
+#### Service
+
 An Ember.Service is a long-lived Ember object that can be made available in different parts of your application.
 
 _Creation_
@@ -178,33 +199,6 @@ _Accessing_
 		myService : Ember.inject.service("my-service")
 	}
 
-
-### INITIALIZERS
-Initializers provide an opportunity to configure your application as it boots.
-
-There are two types of initializers: application initializers and application instance initializers.
-
-**Application initializers** are run as your application boots, and provide the primary means to configure dependency injections in your application. **Application instance initializers** are run as an application instance is loaded. They provide a way to configure the initial state of your application, as well as to set up dependency injections that are local to the application instance (e.g. A/B testing confurations).
-
-_Ember Cli_ : `ember generate initializer name_to_initializer`
-
-	// path: app/initializers/name_to_initializer.js
-
-	export function initialize(application) {
-	  	//inject service in all route object.
-	  	application.inject('route', 'cart', 'service:shopping-cart');
-
-	    var logger = applicationInstance.lookup('logger:main');
-  		logger.log('Hello from the instance initializer!');
-
-	};
-
-	export default {
-	  name: 'shopping-cart',
-	  initialize: initialize,
-	  //before: 'websocketInit', //specify the order of execution befor or after another initializer
-	  //after: 'websocketInit',		
-	};
 
 ## Ember data
 
@@ -291,7 +285,7 @@ In Ember Data, serializers format the data sent to and received from the backend
 - __JSONSerializer__ : simple serializer for working with single json object or arrays of records.
 - __RESTSerializer__ : a more complex serializer.
 
-**Customizing serializers**
+**Customizing serializers
 	
 	// app/serializer/application.js
 	export default DS.JSONSerializer.extend({
@@ -305,6 +299,12 @@ More details - http://ember-cli.com/
 
 	// display list of command
 	$ ember 
+	
+	//new project
+	$ ember new app-name
+
+	// generate route
+	$ ember generate route <route-name>
 
 	// generate controller
 	$ ember g controller my-controller
@@ -320,6 +320,9 @@ More details - http://ember-cli.com/
 
 	// generate component
 	$ ember g component my-component
+	
+	// handlebar template helper
+	$ ember g helper template-helper
 
 	// generate template
 	$ ember g template templatename
@@ -354,9 +357,3 @@ Use below setting in `.ember-cli` config file, for pod structure as a default.
 	{
 		usePods : true
 	}
-
-
-### Misc
-Call controller in component
-
-	Ember.getOwner(this).lookup('controller:application').send("action", argument);
