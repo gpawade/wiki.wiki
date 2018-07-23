@@ -79,3 +79,10 @@ $ ps					# display all running proccess
 - vi
 - vim
 - subl 
+
+
+## Networking
+
+	# nslookup
+
+	$ nslookup

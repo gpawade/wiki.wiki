@@ -18,7 +18,7 @@
 	$ gcloud docker -- push gcr.io/${PROJECT_ID}/hello-dotnet:v1
 
 
-#### create deployment
+### create deployment
 A kubernetes pod is a group of containers, tied together for the purposes of administration and networking. It can contain a single container or multiple. 
 
 	$ kubectl run hello-dotnet \
@@ -35,7 +35,10 @@ A kubernetes pod is a group of containers, tied together for the purposes of adm
 	$ kubectl logs <pod-name>
 
 
-#### Allow external traffic
+	
+
+
+### Allow external traffic
 
 
 	$ kubectl expose deployment hello-dotnet --type="LoadBalancer" --port=8080
@@ -45,3 +48,17 @@ A kubernetes pod is a group of containers, tied together for the purposes of adm
 #### Describing
 
 	$ kubectl describe deployments
+	$ kubectl describe pods
+
+
+#### Namespace
+
+- default namespace is `default` 
+
+
+	# Get namespace
+	$ kubectl get namespaces
+
+
+	# Get pods in namespace...if not mentioned then default will get consider
+	$ kubectl get pods  --namespace=test
